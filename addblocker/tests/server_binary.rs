@@ -72,4 +72,19 @@ fn announces_address_then_logs_each_received_packet_as_hex() {
         server.next_line(),
         format!("received 3 bytes from {client_address}: 1a 2b 01")
     );
+
+    let header_bytes = [
+        0x1a, 0x2b, 0x01, 0x20, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    ];
+    client
+        .send_to(&header_bytes, SERVER_ADDRESS)
+        .expect("sending to the server should succeed");
+
+    assert_eq!(
+        server.next_line(),
+        format!(
+            "received 12 bytes from {client_address}: 1a 2b 01 20 00 01 00 00 00 00 00 00"
+        )
+    );
+    assert_eq!(server.next_line(), "id=0x1a2b flags=0x0120 questions=1");
 }
