@@ -1,6 +1,8 @@
 use crate::dns::bytes::read_u16;
 use crate::dns::error::ParseError;
 
+pub const HEADER_LENGTH: usize = 12;
+
 const ID_OFFSET: usize = 0;
 const FLAGS_OFFSET: usize = 2;
 const QUESTION_COUNT_OFFSET: usize = 4;

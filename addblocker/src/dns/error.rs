@@ -8,6 +8,8 @@ pub enum ParseError {
     CompressedName,
     InvalidLabelLength,
     NonAsciiLabel,
+    NotAQuery,
+    NoQuestion,
 }
 
 impl fmt::Display for ParseError {
@@ -20,6 +22,8 @@ impl fmt::Display for ParseError {
             }
             ParseError::InvalidLabelLength => write!(formatter, "label length byte is invalid"),
             ParseError::NonAsciiLabel => write!(formatter, "label contains non-ASCII bytes"),
+            ParseError::NotAQuery => write!(formatter, "packet is a response, not a query"),
+            ParseError::NoQuestion => write!(formatter, "query has no question"),
         }
     }
 }

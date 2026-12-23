@@ -1,7 +1,7 @@
 use std::io;
 use std::net::{SocketAddr, UdpSocket};
 
-use crate::dns::header::DnsHeader;
+use crate::dns::query::DnsQuery;
 use crate::hex::to_hex;
 
 const MAX_PACKET_SIZE: usize = 512;
@@ -23,16 +23,16 @@ pub fn log_incoming_packets(socket: &UdpSocket) -> ! {
 
 fn log_packet(packet: &[u8], sender: SocketAddr) {
     println!("{}", describe_packet(packet, sender));
-    match DnsHeader::parse(packet) {
-        Ok(header) => println!("{}", describe_header(&header)),
-        Err(error) => eprintln!("failed to parse header: {error}"),
+    match DnsQuery::parse(packet) {
+        Ok(query) => println!("{}", describe_query(&query)),
+        Err(error) => eprintln!("failed to parse query: {error}"),
     }
 }
 
-fn describe_header(header: &DnsHeader) -> String {
+fn describe_query(query: &DnsQuery) -> String {
     format!(
-        "id={:#06x} flags={:#06x} questions={}",
-        header.id, header.flags, header.question_count
+        "query id={:#06x} {} {}",
+        query.header.id, query.question.query_type, query.question.name
     )
 }
 

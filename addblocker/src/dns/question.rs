@@ -1,3 +1,5 @@
+use std::fmt;
+
 use crate::dns::bytes::{U16_LENGTH, read_u16};
 use crate::dns::error::ParseError;
 use crate::dns::name::read_name;
@@ -18,6 +20,16 @@ impl From<u16> for QueryType {
             A_RECORD_TYPE => QueryType::A,
             AAAA_RECORD_TYPE => QueryType::Aaaa,
             other => QueryType::Other(other),
+        }
+    }
+}
+
+impl fmt::Display for QueryType {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            QueryType::A => write!(formatter, "A"),
+            QueryType::Aaaa => write!(formatter, "AAAA"),
+            QueryType::Other(value) => write!(formatter, "TYPE{value}"),
         }
     }
 }
