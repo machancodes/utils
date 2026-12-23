@@ -1,6 +1,6 @@
 use crate::dns::error::ParseError;
 
-const U16_LENGTH: usize = 2;
+pub const U16_LENGTH: usize = 2;
 
 pub fn read_u16(bytes: &[u8], offset: usize) -> Result<u16, ParseError> {
     let end = offset
